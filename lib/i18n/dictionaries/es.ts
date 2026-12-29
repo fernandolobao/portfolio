@@ -54,7 +54,7 @@ export const es: Dictionary = {
       linksTitle: "Enlaces",
       repo: "Código en GitHub",
       download: "Descargar la app",
-      site: "Conocer ZeroServer",
+      site: "Visitar el sitio",
     },
   },
   about: {
@@ -213,12 +213,95 @@ export const es: Dictionary = {
       role: "Creador · proyecto personal",
       summary:
         "App web y móvil que organiza los encuentros de Magic: The Gathering (Commander) de un grupo de amigos: quién puede jugar, cuándo, dónde, quién ganó y con qué mazo.",
-      results: [],
+      results: [
+        { value: "580+", label: "PRs integrados" },
+        { value: "2", label: "apps: web y Android/iOS" },
+        { value: "WCAG 2.2 AA", label: "verificada en el CI" },
+      ],
       highlights: [
         "Cada jugador marca cuándo y dónde puede jugar; la app encuentra las ventanas en que se completa una mesa de 4 y convierte una en encuentro, con asistencia, invitación por WhatsApp y calendario.",
         "Registro de partidas con ranking del grupo, mazos importados de Archidekt y Moxfield, marcado de proxies y análisis de cada mazo.",
         "Monorepo en TypeScript con sitio en Next.js y app Android/iOS en Expo sobre la misma API y las mismas reglas de dominio, marca y design tokens propios, interfaz en portugués e inglés y accesibilidad WCAG 2.2 AA verificada en el CI.",
       ],
+      detail: {
+        metaTitle: "ArcanaKin: encuentros de Magic sin encuesta",
+        metaDescription:
+          "Caso de estudio de ArcanaKin, app web y móvil que organiza los encuentros de Magic: The Gathering de un grupo: producto, arquitectura, marca, accesibilidad y próximos pasos.",
+        ogAlt:
+          "Portada del caso de estudio de ArcanaKin: una semana de disponibilidad con el horario en que se completa la mesa, la mesa de 4 y el ranking del grupo",
+        lead: "ArcanaKin reemplaza la encuesta en el grupo de WhatsApp: cada jugador marca cuándo y dónde puede jugar, y la app encuentra el horario en que se completa la mesa de Commander, registra las partidas y mantiene el ranking del grupo.",
+        facts: [
+          { label: "Rol", value: "Creador (producto, diseño e ingeniería)" },
+          { label: "Año", value: "2026" },
+          { label: "Plataformas", value: "Web · Android e iOS (Expo)" },
+          { label: "Stack", value: "Next.js · TypeScript · PostgreSQL" },
+          { label: "Estado", value: "En línea en arcanakin.com.br; beta asistida en febrero de 2027" },
+        ],
+        sections: [
+          {
+            title: "El contexto",
+            paragraphs: [
+              "Organizar una partida de Commander es un problema de agenda: cuatro personas, cada una con sus días, horarios y lugares posibles. En mi grupo eso se convertía en una encuesta de WhatsApp que nadie respondía bien, y los resultados de las partidas se perdían en la conversación.",
+              "El proyecto nació como Bora Marcar (en portugués, \"vamos a fijar fecha\"), para resolver solo la agenda. Con el uso, se convirtió en la casa del grupo: partidas, ranking, mazos y análisis. Entonces ganó nombre y marca propios, ArcanaKin: arcana, los secretos de la magia, y kin, tu gente.",
+            ],
+          },
+          {
+            title: "Qué hace el producto",
+            bullets: [
+              "Agenda: cada jugador marca su disponibilidad por día, horario y lugar, incluso semanal recurrente; la app sugiere las ventanas en que se completa una mesa y las convierte en encuentros, con asistencia, invitación por WhatsApp y archivo de calendario.",
+              "Partidas y ranking: ganador, empate y mazo usado en varios formatos (todos contra todos, duelo y equipos), con puntos configurables, temporadas, estadísticas y resúmenes del mes y del año.",
+              "Mazos: importación desde Archidekt, Moxfield o una lista pegada, datos de cartas de Scryfall con caché, marcado de proxies y foil, y un análisis con curva de maná, funciones de las cartas y nota de 0 a 100.",
+              "En la mesa: modo mesa con contador de vidas y reglas de la carta, torneos del grupo y perfiles de tienda.",
+            ],
+          },
+          {
+            title: "Arquitectura",
+            paragraphs: [
+              "Es un monorepo en TypeScript strict. Las reglas de negocio (ventanas de disponibilidad, ranking, análisis de mazos) están en un paquete puro, sin base de datos ni framework, y se prueban de forma aislada. El sitio y la app Android/iOS hablan con el servidor por la misma API REST, y cada ruta solo autentica, valida la entrada con Zod y llama a un servicio.",
+            ],
+            figure: "monorepo",
+            caption:
+              "Dos clientes, una API: el sitio en Next.js y la app en Expo usan /api/v1; los paquetes db (servicios y Drizzle), core (reglas puras) y tokens (marca y temas) son compartidos.",
+          },
+          {
+            title: "Decisiones de diseño",
+            bullets: [
+              "Reglas puras primero: el algoritmo de ventanas recorre los límites de todos los intervalos, cuenta quién puede jugar en cada lugar y une los tramos con el mismo grupo de jugadores. Como no depende de la base de datos, es el mismo código en el servidor y en la app.",
+              "Seguridad probada como matriz: cada ruta con el ID de un grupo, encuentro o mazo la llama alguien que no es del grupo y, en las acciones de dueño o admin, un miembro común; la prueba exige 403/404 y ningún dato del recurso en la respuesta.",
+              "Contrato explícito: la documentación OpenAPI 3.1 se genera a partir de las propias rutas, y una prueba verifica que esté al día. La app usa un cliente tipado de la API, validado con Zod.",
+              "Una marca, dos apps: los design tokens, en un paquete propio, generan el CSS del sitio y alimentan la app, con colores por función en los temas claro y oscuro y contraste AA probado.",
+            ],
+          },
+          {
+            title: "Marca e interfaz",
+            paragraphs: [
+              "El cambio de marca de Bora Marcar a ArcanaKin vino antes de la publicación en las tiendas, porque el nombre, el ícono y el identificador quedan grabados allí. Trajo logotipo, paleta, dominio nuevo y un sistema visual con estética de magia: un aura en shader en el fondo, un orbe de maná que muestra el estado de las esperas y acabado foil en los logros, iguales en el sitio, la tablet y la app.",
+            ],
+            bullets: [
+              "Los efectos tienen alternativa sin GPU y respetan la preferencia por menos movimiento.",
+              "El arte decorativo se genera con shaders, sin ilustración por IA.",
+              "Cada pantalla nueva actualiza junto la ayuda, los primeros pasos y las capturas de la página de inicio.",
+            ],
+          },
+          {
+            title: "Accesibilidad y calidad",
+            bullets: [
+              "WCAG 2.2 AA como regla: axe-core corre en las pruebas de componentes y, en las pruebas de punta a punta, en cada página en los temas claro y oscuro, en escritorio y en móvil, con datos reales sembrados.",
+              "Lint con eslint-plugin-jsx-a11y en modo strict, auditoría manual con teclado y lector de pantalla, y un registro de las decisiones de accesibilidad de cada cambio.",
+              "Interfaz en portugués e inglés, con prueba de paridad de traducciones y zona horaria por persona.",
+              "CI que ejecuta solo lo que cambió, Sentry en el sitio y en la app, y un changelog en lenguaje de usuario que se convierte en las novedades de la semana.",
+            ],
+          },
+          {
+            title: "Próximos pasos",
+            bullets: [
+              "Beta asistida con grupos y tiendas en febrero de 2027, con torneos de tienda de punta a punta.",
+              "Publicación de la app en App Store y Google Play.",
+              "Lectura de cartas con la cámara en la app y descubrimiento de tiendas por ciudad.",
+            ],
+          },
+        ],
+      },
     },
     "zeroserver-control": {
       name: "ZeroServer Control",

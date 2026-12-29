@@ -276,6 +276,80 @@ function ZeroServerControl() {
   );
 }
 
+/** Architecture of ArcanaKin (language-neutral labels): two clients, one API, pure domain rules. */
+export function ArcanaKinArchitecture() {
+  const box = "fill-card stroke-border";
+  const label = "fill-foreground font-heading";
+  const sub = "fill-muted-foreground";
+  const line = "stroke-muted-foreground";
+  return (
+    <svg {...svgProps}>
+      <defs>
+        <marker id="ak-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" className="fill-muted-foreground" />
+        </marker>
+      </defs>
+      <rect width="640" height="400" className="fill-muted" />
+      {/* clients */}
+      <rect x="24" y="28" width="170" height="64" rx="12" className={box} strokeWidth="1.5" />
+      <text x="40" y="56" className={label} fontSize="16" fontWeight="600">Web</text>
+      <text x="40" y="76" className={sub} fontSize="12">Next.js · React</text>
+      <rect x="24" y="112" width="170" height="64" rx="12" className={box} strokeWidth="1.5" />
+      <text x="40" y="140" className={label} fontSize="16" fontWeight="600">Android · iOS</text>
+      <text x="40" y="160" className={sub} fontSize="12">Expo · api-client</text>
+      {/* API */}
+      <rect x="236" y="28" width="168" height="148" rx="12" className="fill-card stroke-brand" strokeWidth="2" />
+      <text x="252" y="56" className={label} fontSize="16" fontWeight="600">/api/v1</text>
+      <text x="252" y="78" className={sub} fontSize="12">auth · Zod · service</text>
+      <rect x="252" y="96" width="136" height="28" rx="8" className="fill-muted" />
+      <text x="264" y="115" className={sub} fontSize="12">Better Auth</text>
+      <rect x="252" y="132" width="136" height="28" rx="8" className="fill-muted" />
+      <text x="264" y="151" className={sub} fontSize="12">OpenAPI 3.1</text>
+      <path d="M194 60 H232" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
+      <path d="M194 144 H232" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
+      {/* packages */}
+      <rect x="24" y="208" width="380" height="164" rx="14" className="fill-background stroke-border" strokeWidth="1.5" strokeDasharray="5 5" />
+      <text x="40" y="232" className={sub} fontSize="12">packages/</text>
+      {[
+        { x: 40, t: "db", s: "Drizzle · services" },
+        { x: 162, t: "core", s: "pure rules" },
+        { x: 284, t: "tokens", s: "brand · themes" },
+      ].map((p) => (
+        <g key={p.t}>
+          <rect x={p.x} y="248" width="108" height="64" rx="10" className={p.t === "core" ? "fill-card stroke-brand" : box} strokeWidth={p.t === "core" ? 2 : 1.5} />
+          <text x={p.x + 14} y="274" className={label} fontSize="15" fontWeight="600">{p.t}</text>
+          <text x={p.x + 14} y="294" className={sub} fontSize="11">{p.s}</text>
+        </g>
+      ))}
+      {["availability", "ranking", "analysis"].map((t, i) => (
+        <g key={t}>
+          <rect x={40 + i * 122} y="328" width="108" height="26" rx="13" className="fill-brand" opacity="0.18" />
+          <text x={54 + i * 122} y="346" className="fill-foreground" fontSize="11">{t}</text>
+        </g>
+      ))}
+      <path d="M320 176 V244" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
+      <path d="M148 280 H158" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
+      {/* external */}
+      <rect x="452" y="28" width="164" height="64" rx="12" className={box} strokeWidth="1.5" />
+      <text x="468" y="56" className={label} fontSize="16" fontWeight="600">Postgres</text>
+      <text x="468" y="76" className={sub} fontSize="12">Neon</text>
+      <rect x="452" y="112" width="164" height="64" rx="12" className={box} strokeWidth="1.5" />
+      <text x="468" y="140" className={label} fontSize="16" fontWeight="600">Scryfall</text>
+      <text x="468" y="160" className={sub} fontSize="12">card data · cache</text>
+      <rect x="452" y="196" width="164" height="64" rx="12" className={box} strokeWidth="1.5" />
+      <text x="468" y="224" className={label} fontSize="16" fontWeight="600">Deck import</text>
+      <text x="468" y="244" className={sub} fontSize="12">Archidekt · Moxfield</text>
+      <rect x="452" y="280" width="164" height="92" rx="12" className={box} strokeWidth="1.5" />
+      <text x="468" y="308" className={label} fontSize="16" fontWeight="600">Vercel</text>
+      <text x="468" y="328" className={sub} fontSize="12">hosting · cron</text>
+      <text x="468" y="348" className={sub} fontSize="12">Blob · Analytics</text>
+      <path d="M404 60 H448" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
+      <path d="M404 144 H448" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
+      <path d="M404 166 L448 220" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
+    </svg>
+  );
+}
+
 /** Architecture of ZeroServer Control (language-neutral labels). */
 export function ZeroServerArchitecture() {
   const mods = [

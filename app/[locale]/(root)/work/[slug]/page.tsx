@@ -236,7 +236,9 @@ export default function CaseStudyPage({
                     name={
                       section.figure === "pipeline"
                         ? "ragnarok-pipeline"
-                        : "zeroserver-architecture"
+                        : section.figure === "monorepo"
+                          ? "arcanakin-architecture"
+                          : "zeroserver-architecture"
                     }
                     className="absolute inset-0 overflow-hidden"
                   />

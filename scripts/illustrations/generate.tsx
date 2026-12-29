@@ -13,7 +13,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { HeroIllustration } from "./hero-illustration";
 import {
   ProjectIllustration,
-  RagnarokPipeline,
+  RagnarokPipeline, ArcanaKinArchitecture,
   ZeroServerArchitecture,
   illustrationIds,
 } from "./project-illustrations";
@@ -23,6 +23,7 @@ const out: Record<string, string> = {
 };
 out["zeroserver-architecture"] = renderToStaticMarkup(<ZeroServerArchitecture />);
 out["ragnarok-pipeline"] = renderToStaticMarkup(<RagnarokPipeline />);
+out["arcanakin-architecture"] = renderToStaticMarkup(<ArcanaKinArchitecture />);
 for (const id of illustrationIds) {
   out[id] = renderToStaticMarkup(<ProjectIllustration id={id} />);
 }

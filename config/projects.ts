@@ -31,6 +31,7 @@ export const Projects: ProjectInterface[] = [
     startDate: new Date("2026-11-01"),
     endDate: new Date("2026-12-01"),
     illustration: "arcanakin",
+    caseStudy: true,
     siteLink: "https://www.arcanakin.com.br",
   },
   {
