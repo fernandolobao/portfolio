@@ -14,7 +14,8 @@ export function StaticSvg({
     | "hero"
     | IllustrationId
     | "zeroserver-architecture"
-    | "ragnarok-pipeline";
+    | "ragnarok-pipeline"
+    | "arcanakin-architecture";
   className?: string;
 }) {
   return (

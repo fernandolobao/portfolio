@@ -11,6 +11,7 @@ export type ValidCategory =
   | "Desktop";
 
 export type IllustrationId =
+  | "arcanakin"
   | "zeroserver-control"
   | "ragnarok"
   | "datalab"

@@ -101,6 +101,41 @@
           "Sass"
         ]
       }
+    },
+    "arcanakin": {
+      "pt-BR": {
+        "eyebrow": "Estudo de caso",
+        "title": "ArcanaKin",
+        "line": "Encontros de Magic: The Gathering sem enquete",
+        "by": "Fernando Camilotti · Criador",
+        "chips": [
+          "Next.js",
+          "Expo",
+          "TypeScript"
+        ]
+      },
+      "en": {
+        "eyebrow": "Case study",
+        "title": "ArcanaKin",
+        "line": "Magic: The Gathering game nights without the poll",
+        "by": "Fernando Camilotti · Creator",
+        "chips": [
+          "Next.js",
+          "Expo",
+          "TypeScript"
+        ]
+      },
+      "es": {
+        "eyebrow": "Caso de estudio",
+        "title": "ArcanaKin",
+        "line": "Encuentros de Magic: The Gathering sin encuesta",
+        "by": "Fernando Camilotti · Creador",
+        "chips": [
+          "Next.js",
+          "Expo",
+          "TypeScript"
+        ]
+      }
     }
   }
 }

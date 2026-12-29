@@ -7,7 +7,7 @@ export interface DetailSection {
   title: string;
   paragraphs?: string[];
   bullets?: string[];
-  figure?: "architecture" | "pipeline";
+  figure?: "architecture" | "pipeline" | "monorepo";
   caption?: string;
 }
 

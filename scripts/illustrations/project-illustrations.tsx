@@ -1,4 +1,5 @@
 export type IllustrationId =
+  | "arcanakin"
   | "zeroserver-control"
   | "ragnarok"
   | "datalab"
@@ -153,6 +154,49 @@ function AidronSpa() {
   );
 }
 
+/** ArcanaKin: a week of availability with the slot where a table of 4 fits, the table itself and the group ranking. */
+function ArcanaKin() {
+  const days = [0, 1, 2, 3, 4, 5, 6];
+  const filled: Record<number, number[]> = { 0: [1], 1: [0, 2], 2: [1, 2], 3: [0], 4: [1, 2], 5: [0, 1, 2], 6: [2] };
+  const ranking = [150, 118, 96, 70];
+  return (
+    <svg {...svgProps}>
+      <rect width="640" height="400" className="fill-muted" />
+      {/* availability week */}
+      <rect x="32" y="32" width="360" height="336" rx="14" className="fill-card stroke-border" strokeWidth="1.5" />
+      <rect x="56" y="56" width="120" height="12" rx="6" className="fill-foreground" opacity="0.8" />
+      <rect x="56" y="78" width="180" height="8" rx="4" className="fill-muted-foreground" opacity="0.5" />
+      {days.map((d) => (
+        <g key={d}>
+          <rect x={60 + d * 46} y="112" width="28" height="8" rx="4" className="fill-border" />
+          {[0, 1, 2].map((r) => {
+            const hit = d === 5 && r === 1;
+            const on = filled[d].includes(r);
+            return (
+              <rect key={r} x={56 + d * 46} y={134 + r * 72} width="36" height="60" rx="8" className={hit ? "fill-brand" : on ? "fill-brand opacity-30" : "fill-muted stroke-border"} strokeWidth="1" />
+            );
+          })}
+        </g>
+      ))}
+      {/* the table of 4 */}
+      <rect x="412" y="32" width="196" height="186" rx="14" className="fill-card stroke-border" strokeWidth="1.5" />
+      <circle cx="510" cy="125" r="44" fill="none" className="stroke-brand" strokeWidth="2.5" strokeDasharray="6 6" />
+      {[[510, 64], [571, 125], [510, 186], [449, 125]].map(([cx, cy], i) => (
+        <circle key={i} cx={cx} cy={cy} r="15" className={i === 0 ? "fill-brand" : "fill-foreground"} opacity={i === 0 ? 1 : 0.8} />
+      ))}
+      <path d="M498 125 l8 8 l16 -18" fill="none" className="stroke-brand" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      {/* ranking */}
+      <rect x="412" y="234" width="196" height="134" rx="14" className="fill-card stroke-border" strokeWidth="1.5" />
+      {ranking.map((w, i) => (
+        <g key={i}>
+          <circle cx="436" cy={262 + i * 26} r="7" className={i === 0 ? "fill-brand" : "fill-border"} />
+          <rect x="452" y={257 + i * 26} width={w - 20} height="10" rx="5" className={i === 0 ? "fill-brand" : "fill-border"} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 /** ZeroServer Control: a distributed mesh of nodes + the menu bar dropdown + a 24 h telemetry chart. */
 function ZeroServerControl() {
   const nodes: [number, number][] = [[44, 96], [96, 66], [150, 108], [210, 74], [262, 116], [66, 160], [124, 180], [190, 152], [246, 190], [40, 214], [100, 232], [168, 220], [228, 240], [292, 152]];
@@ -228,6 +272,80 @@ function ZeroServerControl() {
       <rect x="376" y="336" width="74" height="7" rx="3.5" className="fill-muted-foreground" opacity="0.6" />
       <rect x="484" y="322" width="120" height="34" rx="17" fill="none" className="stroke-brand" strokeWidth="1.6" />
       <rect x="508" y="336" width="72" height="7" rx="3.5" className="fill-brand" />
+    </svg>
+  );
+}
+
+/** Architecture of ArcanaKin (language-neutral labels): two clients, one API, pure domain rules. */
+export function ArcanaKinArchitecture() {
+  const box = "fill-card stroke-border";
+  const label = "fill-foreground font-heading";
+  const sub = "fill-muted-foreground";
+  const line = "stroke-muted-foreground";
+  return (
+    <svg {...svgProps}>
+      <defs>
+        <marker id="ak-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" className="fill-muted-foreground" />
+        </marker>
+      </defs>
+      <rect width="640" height="400" className="fill-muted" />
+      {/* clients */}
+      <rect x="24" y="28" width="170" height="64" rx="12" className={box} strokeWidth="1.5" />
+      <text x="40" y="56" className={label} fontSize="16" fontWeight="600">Web</text>
+      <text x="40" y="76" className={sub} fontSize="12">Next.js · React</text>
+      <rect x="24" y="112" width="170" height="64" rx="12" className={box} strokeWidth="1.5" />
+      <text x="40" y="140" className={label} fontSize="16" fontWeight="600">Android · iOS</text>
+      <text x="40" y="160" className={sub} fontSize="12">Expo · api-client</text>
+      {/* API */}
+      <rect x="236" y="28" width="168" height="148" rx="12" className="fill-card stroke-brand" strokeWidth="2" />
+      <text x="252" y="56" className={label} fontSize="16" fontWeight="600">/api/v1</text>
+      <text x="252" y="78" className={sub} fontSize="12">auth · Zod · service</text>
+      <rect x="252" y="96" width="136" height="28" rx="8" className="fill-muted" />
+      <text x="264" y="115" className={sub} fontSize="12">Better Auth</text>
+      <rect x="252" y="132" width="136" height="28" rx="8" className="fill-muted" />
+      <text x="264" y="151" className={sub} fontSize="12">OpenAPI 3.1</text>
+      <path d="M194 60 H232" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
+      <path d="M194 144 H232" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
+      {/* packages */}
+      <rect x="24" y="208" width="380" height="164" rx="14" className="fill-background stroke-border" strokeWidth="1.5" strokeDasharray="5 5" />
+      <text x="40" y="232" className={sub} fontSize="12">packages/</text>
+      {[
+        { x: 40, t: "db", s: "Drizzle · services" },
+        { x: 162, t: "core", s: "pure rules" },
+        { x: 284, t: "tokens", s: "brand · themes" },
+      ].map((p) => (
+        <g key={p.t}>
+          <rect x={p.x} y="248" width="108" height="64" rx="10" className={p.t === "core" ? "fill-card stroke-brand" : box} strokeWidth={p.t === "core" ? 2 : 1.5} />
+          <text x={p.x + 14} y="274" className={label} fontSize="15" fontWeight="600">{p.t}</text>
+          <text x={p.x + 14} y="294" className={sub} fontSize="11">{p.s}</text>
+        </g>
+      ))}
+      {["availability", "ranking", "analysis"].map((t, i) => (
+        <g key={t}>
+          <rect x={40 + i * 122} y="328" width="108" height="26" rx="13" className="fill-brand" opacity="0.18" />
+          <text x={54 + i * 122} y="346" className="fill-foreground" fontSize="11">{t}</text>
+        </g>
+      ))}
+      <path d="M320 176 V244" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
+      <path d="M148 280 H158" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
+      {/* external */}
+      <rect x="452" y="28" width="164" height="64" rx="12" className={box} strokeWidth="1.5" />
+      <text x="468" y="56" className={label} fontSize="16" fontWeight="600">Postgres</text>
+      <text x="468" y="76" className={sub} fontSize="12">Neon</text>
+      <rect x="452" y="112" width="164" height="64" rx="12" className={box} strokeWidth="1.5" />
+      <text x="468" y="140" className={label} fontSize="16" fontWeight="600">Scryfall</text>
+      <text x="468" y="160" className={sub} fontSize="12">card data · cache</text>
+      <rect x="452" y="196" width="164" height="64" rx="12" className={box} strokeWidth="1.5" />
+      <text x="468" y="224" className={label} fontSize="16" fontWeight="600">Deck import</text>
+      <text x="468" y="244" className={sub} fontSize="12">Archidekt · Moxfield</text>
+      <rect x="452" y="280" width="164" height="92" rx="12" className={box} strokeWidth="1.5" />
+      <text x="468" y="308" className={label} fontSize="16" fontWeight="600">Vercel</text>
+      <text x="468" y="328" className={sub} fontSize="12">hosting · cron</text>
+      <text x="468" y="348" className={sub} fontSize="12">Blob · Analytics</text>
+      <path d="M404 60 H448" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
+      <path d="M404 144 H448" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
+      <path d="M404 166 L448 220" className={line} strokeWidth="1.6" markerEnd="url(#ak-arrow)" />
     </svg>
   );
 }
@@ -343,6 +461,7 @@ export function RagnarokPipeline() {
 }
 
 export const illustrationIds: IllustrationId[] = [
+  "arcanakin",
   "zeroserver-control",
   "ragnarok",
   "datalab",
@@ -351,6 +470,7 @@ export const illustrationIds: IllustrationId[] = [
 ];
 
 const map: Record<IllustrationId, () => JSX.Element> = {
+  arcanakin: ArcanaKin,
   "zeroserver-control": ZeroServerControl,
   ragnarok: Ragnarok,
   datalab: Datalab,
