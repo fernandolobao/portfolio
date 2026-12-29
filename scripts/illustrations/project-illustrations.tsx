@@ -1,4 +1,5 @@
 export type IllustrationId =
+  | "arcanakin"
   | "zeroserver-control"
   | "ragnarok"
   | "datalab"
@@ -147,6 +148,49 @@ function AidronSpa() {
           <rect x={96 + i * 152} y="296" width="136" height="52" rx="10" className="fill-muted" />
           <rect x={110 + i * 152} y="310" width="44" height="8" rx="4" className="fill-brand" />
           <rect x={110 + i * 152} y="326" width="90" height="7" rx="3.5" className="fill-border" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** ArcanaKin: a week of availability with the slot where a table of 4 fits, the table itself and the group ranking. */
+function ArcanaKin() {
+  const days = [0, 1, 2, 3, 4, 5, 6];
+  const filled: Record<number, number[]> = { 0: [1], 1: [0, 2], 2: [1, 2], 3: [0], 4: [1, 2], 5: [0, 1, 2], 6: [2] };
+  const ranking = [150, 118, 96, 70];
+  return (
+    <svg {...svgProps}>
+      <rect width="640" height="400" className="fill-muted" />
+      {/* availability week */}
+      <rect x="32" y="32" width="360" height="336" rx="14" className="fill-card stroke-border" strokeWidth="1.5" />
+      <rect x="56" y="56" width="120" height="12" rx="6" className="fill-foreground" opacity="0.8" />
+      <rect x="56" y="78" width="180" height="8" rx="4" className="fill-muted-foreground" opacity="0.5" />
+      {days.map((d) => (
+        <g key={d}>
+          <rect x={60 + d * 46} y="112" width="28" height="8" rx="4" className="fill-border" />
+          {[0, 1, 2].map((r) => {
+            const hit = d === 5 && r === 1;
+            const on = filled[d].includes(r);
+            return (
+              <rect key={r} x={56 + d * 46} y={134 + r * 72} width="36" height="60" rx="8" className={hit ? "fill-brand" : on ? "fill-brand opacity-30" : "fill-muted stroke-border"} strokeWidth="1" />
+            );
+          })}
+        </g>
+      ))}
+      {/* the table of 4 */}
+      <rect x="412" y="32" width="196" height="186" rx="14" className="fill-card stroke-border" strokeWidth="1.5" />
+      <circle cx="510" cy="125" r="44" fill="none" className="stroke-brand" strokeWidth="2.5" strokeDasharray="6 6" />
+      {[[510, 64], [571, 125], [510, 186], [449, 125]].map(([cx, cy], i) => (
+        <circle key={i} cx={cx} cy={cy} r="15" className={i === 0 ? "fill-brand" : "fill-foreground"} opacity={i === 0 ? 1 : 0.8} />
+      ))}
+      <path d="M498 125 l8 8 l16 -18" fill="none" className="stroke-brand" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      {/* ranking */}
+      <rect x="412" y="234" width="196" height="134" rx="14" className="fill-card stroke-border" strokeWidth="1.5" />
+      {ranking.map((w, i) => (
+        <g key={i}>
+          <circle cx="436" cy={262 + i * 26} r="7" className={i === 0 ? "fill-brand" : "fill-border"} />
+          <rect x="452" y={257 + i * 26} width={w - 20} height="10" rx="5" className={i === 0 ? "fill-brand" : "fill-border"} />
         </g>
       ))}
     </svg>
@@ -343,6 +387,7 @@ export function RagnarokPipeline() {
 }
 
 export const illustrationIds: IllustrationId[] = [
+  "arcanakin",
   "zeroserver-control",
   "ragnarok",
   "datalab",
@@ -351,6 +396,7 @@ export const illustrationIds: IllustrationId[] = [
 ];
 
 const map: Record<IllustrationId, () => JSX.Element> = {
+  arcanakin: ArcanaKin,
   "zeroserver-control": ZeroServerControl,
   ragnarok: Ragnarok,
   datalab: Datalab,

@@ -24,6 +24,16 @@ export interface ProjectInterface {
 
 export const Projects: ProjectInterface[] = [
   {
+    id: "arcanakin",
+    company: "ArcanaKin",
+    category: ["Full Stack", "UX", "UI", "Design System"],
+    techStack: ["Next.js", "React", "TypeScript", "Expo", "React Native", "PostgreSQL", "Drizzle", "Tailwind CSS", "Vercel"],
+    startDate: new Date("2026-11-01"),
+    endDate: new Date("2026-12-01"),
+    illustration: "arcanakin",
+    siteLink: "https://www.arcanakin.com.br",
+  },
+  {
     id: "zeroserver-control",
     company: "ZeroServer",
     category: ["Desktop"],

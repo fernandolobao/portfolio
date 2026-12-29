@@ -208,6 +208,18 @@ export const ptBR: Dictionary = {
     awards: ["Hogarthiano do mês, Hogarth Worldwide"],
   },
   projects: {
+    arcanakin: {
+      name: "ArcanaKin",
+      role: "Criador · projeto pessoal",
+      summary:
+        "App web e mobile que organiza os encontros de Magic: The Gathering (Commander) de um grupo de amigos: quem pode jogar, quando, onde, quem ganhou e com qual deck.",
+      results: [],
+      highlights: [
+        "Cada jogador marca quando e onde pode jogar; o app encontra as janelas em que uma mesa de 4 fecha e transforma a janela em um encontro, com presença, convite pelo WhatsApp e agenda.",
+        "Registro de partidas com ranking do grupo, cadastro de decks importados do Archidekt e do Moxfield, marcação de proxies e análise de cada deck.",
+        "Monorepo em TypeScript com site em Next.js e app Android/iOS em Expo sobre a mesma API e as mesmas regras de domínio, marca e design tokens próprios, interface em português e inglês e acessibilidade WCAG 2.2 AA verificada no CI.",
+      ],
+    },
     "zeroserver-control": {
       name: "ZeroServer Control",
       role: "Criador · ZeroServer Community Cloud",
